@@ -3,7 +3,7 @@
 ## 1. Problem Statement
 Predict the sensory quality score (an integer from 3 to 8) of a red *Vinho Verde* wine from its physicochemical lab measurements. This is a **multi-class classification** problem. Five models (Logistic Regression, Decision Tree, K-Nearest Neighbors, Gaussian Naive Bayes and Random Forest) are trained on the same preprocessed data and compared with Accuracy, AUC, Precision, Recall, F1 and MCC.
 
-## 2. Dataset Description  [1 mark]
+## 2. Dataset Description
 - **Source:** UCI Machine Learning Repository, *Wine Quality* (red wine subset). Cortez et al., 2009.
 - **Why this dataset:** it is a real, tabular, multi-class problem with an imbalanced target and noisy class boundaries, so it separates models better than an easy, balanced dataset. It also contains duplicate rows, which makes the preprocessing step (and leakage prevention) meaningful.
 - **Size:** 1,599 rows and 12 columns. After removing 240 duplicate rows, 1,359 rows remain.
@@ -11,8 +11,8 @@ Predict the sensory quality score (an integer from 3 to 8) of a red *Vinho Verde
 - **Features (11, all numeric/continuous):** fixed acidity, volatile acidity, citric acid, residual sugar, chlorides, free sulfur dioxide, total sulfur dioxide, density, pH, sulphates, alcohol. There are no categorical input features.
 - **Class distribution (raw):** 3 → 10, 4 → 53, 5 → 681, 6 → 638, 7 → 199, 8 → 18. The dataset is strongly imbalanced: classes 5 and 6 make up about 83% of the data (see `outputs/class_distribution.png`).
 
-## 3. GitHub Repository Link  [2 marks]
-`<PASTE YOUR GITHUB REPOSITORY URL HERE>`
+## 3. GitHub Repository Link
+`https://github.com/RaviCBits/wine-quality-classification`
 
 ```
 wine-quality-classification/
@@ -64,12 +64,12 @@ Metrics are computed on the 272-row test set. AUC is one-vs-rest, macro-averaged
 | Naive Bayes (Gaussian) | 0.5625 | 0.7248 | 0.3823 | 0.3627 | 0.3690 | 0.3290 |
 | Random Forest (Ensemble) | **0.6250** | **0.8419** | 0.2849 | 0.2855 | 0.2815 | **0.3910** |
 
-### Graphical representation  [2 marks]
+### Graphical representation
 ![Metrics comparison](outputs/metrics_comparison.png)
 
 ![Confusion matrices](outputs/confusion_matrices.png)
 
-### Observations  [3 marks]
+### Observations
 | Model | Observation |
 |---|---|
 | Logistic Regression | Accuracy is 0.57 and AUC is a strong 0.83, so its probability ranking is good. It has the weakest macro precision, recall and F1 (about 0.24) because a linear boundary essentially never predicts classes 3, 4 or 8 correctly and collapses almost everything into 5, 6 and 7. |
